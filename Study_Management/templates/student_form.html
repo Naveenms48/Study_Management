@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Form</title>
+</head>
+<body>
+    <h1 style="text-align: center;">{{ form.instance.pk|yesno:"Update Student,Add Student" }}</h1>
+    <center>
+    <form method="post" autocomplete="off">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+    </center>
+    <a href="{% url 'student_list' %}">Back</a>
+</body>
+</html>
